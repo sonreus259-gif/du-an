@@ -23,7 +23,13 @@ const alts: Record<string, string> = {
   '11': 'Ảnh lưu niệm lớp AI ứng dụng trong công việc, thực hành trên ChatGPT và Claude',
   '12': 'Giảng viên trình bày tính năng các trợ lý AI trong hội trường',
 };
-const photos = Object.keys(files).sort().map((k) => ({ src: files[k].default, alt: alts[k.match(/doi-tac-(\d+)/)?.[1] ?? ''] ?? 'Hình ảnh buổi đào tạo' }));
+// Ảnh muốn hiện đầu dải (theo thứ tự); các ảnh còn lại xếp theo số tệp.
+const first = ['11', '12'];
+const num = (k: string) => k.match(/doi-tac-(\d+)/)?.[1] ?? '';
+const rank = (k: string) => { const i = first.indexOf(num(k)); return i < 0 ? first.length : i; };
+const photos = Object.keys(files)
+  .sort((a, b) => rank(a) - rank(b) || a.localeCompare(b))
+  .map((k) => ({ src: files[k].default, alt: alts[num(k)] ?? 'Hình ảnh buổi đào tạo' }));
 ---
 <div class="pm" role="region" aria-labelledby="pm-title">
   <div class="wrap pm-head">
