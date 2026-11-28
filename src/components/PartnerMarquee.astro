@@ -20,6 +20,8 @@ const alts: Record<string, string> = {
   '08': 'Buổi học trực tuyến phân tích báo cáo tài chính',
   '09': 'Giảng viên hướng dẫn trong phòng học',
   '10': 'Buổi giao lưu cùng thầy cô và học viên',
+  '11': 'Ảnh lưu niệm lớp AI ứng dụng trong công việc, thực hành trên ChatGPT và Claude',
+  '12': 'Giảng viên trình bày tính năng các trợ lý AI trong hội trường',
 };
 const photos = Object.keys(files).sort().map((k) => ({ src: files[k].default, alt: alts[k.match(/doi-tac-(\d+)/)?.[1] ?? ''] ?? 'Hình ảnh buổi đào tạo' }));
 ---
